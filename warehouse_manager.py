@@ -9,5 +9,30 @@ def process_transaction(item_id, quantity):
             print(f"Error: Not enough stock for {item_id}. We only have {inventory[item_id]} left.")
     else:
         print(f"Error: {item_id} does not exist in our system.")
-process_transaction("laptops", 5)
-process_transaction("monitors", 120)
+
+# process_transaction("laptops", 5)
+# process_transaction("monitors", 120)
+
+
+#Day 2
+
+
+incoming_orders = [
+    {"item": "laptops", "qty": 10},
+    {"item": "keyboards", "qty": 150},  # This should fail (only 100 in stock)
+    {"item": "monitors", "qty": 5},
+    {"item": "mouse", "qty": 2}         # This should fail (doesn't exist)
+]
+
+def process_batch(orders_list):
+    for order in orders_list:
+        if order["item"] in inventory:
+            if order["qty"] <= inventory[order["item"]]:
+                inventory[order["item"]] -= order["qty"]
+                print(f"Success: You bought {order["qty"]} {order["item"]}. Remaining stock: {inventory[order["item"]]}")
+            else:
+                print(f"Error: Not enough stock for {order["item"]}. We only have {inventory[order["item"]]} left.")
+        else:
+            print(f"Error: {order["item"]} does not exist in our system.")
+
+process_batch(incoming_orders)
